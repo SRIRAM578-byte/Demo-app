@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Agriculture Automation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .card {
+            background: #f1f8e9;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        #status {
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌱 Smart Agriculture System</h1>
+
+    <div class="card">
+        <h3>Soil Moisture</h3>
+        <p id="moisture">45%</p>
+    </div>
+
+    <div class="card">
+        <h3>Temperature</h3>
+        <p id="temperature">30°C</p>
+    </div>
+
+    <div class="card">
+        <h3>Water Pump Status</h3>
+        <p id="status">OFF</p>
+    </div>
+
+    <button onclick="togglePump()">Turn Pump ON/OFF</button>
+</div>
+
+<script>
+    let pumpOn = false;
+
+    function togglePump() {
+        pumpOn = !pumpOn;
+
+        document.getElementById("status").innerHTML =
+            pumpOn ? "ON" : "OFF";
+
+        document.getElementById("status").style.color =
+            pumpOn ? "green" : "red";
+    }
+
+    // Simulated sensor updates
+    setInterval(() => {
+        let moisture = Math.floor(Math.random() * 100);
+        let temperature = Math.floor(Math.random() * 15) + 25;
+
+        document.getElementById("moisture").innerHTML = moisture + "%";
+        document.getElementById("temperature").innerHTML = temperature + "°C";
+
+        if (moisture < 30) {
+            document.getElementById("status").innerHTML = "AUTO ON";
+            document.getElementById("status").style.color = "green";
+        }
+    }, 5000);
+</script>
+
+</body>
+</html>
